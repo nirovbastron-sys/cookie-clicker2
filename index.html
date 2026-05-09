@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Cookie Clicker</title>
+
+    <style>
+        body {
+            background: #3b1f0f;
+            color: white;
+            text-align: center;
+            font-family: Arial;
+        }
+
+        h1 {
+            font-size: 50px;
+        }
+
+        #cookie {
+            font-size: 120px;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.1s;
+        }
+
+        #cookie:active {
+            transform: scale(0.9);
+        }
+
+        #count {
+            font-size: 40px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 15px 25px;
+            font-size: 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🍪 Cookie Clicker 🍪</h1>
+
+    <div id="count">Cookies: 0</div>
+
+    <div id="cookie" onclick="clickCookie()">
+        🍪
+    </div>
+
+    <br>
+
+    <button onclick="buyUpgrade()">
+        Buy Upgrade +1 (10 Cookies)
+    </button>
+
+    <button onclick="buyUpgrade2()">
+        Buy Upgrade +2 (20 Cookies)
+    </button>
+
+    <script>
+        let cookies = 0;
+        let power = 1;
+
+        function clickCookie() {
+            cookies += power;
+            updateScreen();
+        }
+
+        function buyUpgrade() {
+            if (cookies >= 10) {
+                cookies -= 10;
+                power += 1;
+
+                alert("Upgrade Bought! Power is now " + power);
+
+                updateScreen();
+            } else {
+                alert("Not enough cookies!");
+            }
+        }
+
+        function buyUpgrade2() {
+            if (cookies >= 20) {
+                cookies -= 20;
+                power += 2;
+
+                alert("Upgrade Bought! Power is now " + power);
+
+                updateScreen();
+            } else {
+                alert("Not enough cookies!");
+            }
+        }
+
+        function updateScreen() {
+            document.getElementById("count").innerText =
+                "Cookies: " + cookies;
+        }
+    </script>
+
+</body>
+</html>
